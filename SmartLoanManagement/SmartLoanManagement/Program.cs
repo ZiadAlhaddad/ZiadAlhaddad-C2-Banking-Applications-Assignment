@@ -1,53 +1,37 @@
-﻿using System;
-using System.Globalization;
+﻿Console.WriteLine("========== Enter Client Data ==========");
 
+Console.Write("Application date (DD/MM/YYYY): ");
+string applicationDateInput = Console.ReadLine();
 
-
-Console.Write("Application Date (DD/MM/YYYY): ");
-DateTime applicationDate = DateTime.ParseExact(
-    Console.ReadLine()!, "dd/MM/yyyy", CultureInfo.InvariantCulture);
-
-Console.Write("Full Name: ");
-string fullName = Console.ReadLine();
+Console.Write("Full name: ");
+string fullNameInput = Console.ReadLine();
 
 Console.Write("National ID: ");
-string nationalId = Console.ReadLine();
+string nationalIdInput = Console.ReadLine();
 
 Console.Write("Email: ");
-string email = Console.ReadLine();
+string emailInput = Console.ReadLine();
 
-Console.Write("Date of Birth (DD/MM/YYYY): ");
-DateTime dateOfBirth = DateTime.ParseExact(
-    Console.ReadLine()!, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+Console.Write("Date of birth (DD/MM/YYYY): ");
+string dateOfBirthInput = Console.ReadLine();
 
+Console.Write("Employment start date (DD/MM/YYYY): ");
+string employmentStartDateInput = Console.ReadLine();
 
+Console.Write("Monthly net income: ");
+string monthlyNetIncomeInput = Console.ReadLine();
 
-Console.Write("Employment Start Date (DD/MM/YYYY): ");
-DateTime employmentStartDate = DateTime.ParseExact(
-    Console.ReadLine(), "dd/MM/yyyy", CultureInfo.InvariantCulture);
+Console.Write("Monthly living expenses: ");
+string monthlyLivingExpensesInput = Console.ReadLine();
 
-Console.Write("Monthly Net Income: ");
-decimal monthlyNetIncome = decimal.Parse(
-    Console.ReadLine(), CultureInfo.InvariantCulture);
+Console.Write("Existing monthly debt payments: ");
+string existingMonthlyDebtPaymentsInput = Console.ReadLine();
 
-Console.Write("Monthly Living Expenses: ");
-decimal monthlyLivingExpenses = decimal.Parse(
-    Console.ReadLine(), CultureInfo.InvariantCulture);
+Console.Write("Requested financing amount: ");
+string requestedFinancingAmountInput = Console.ReadLine();
 
-Console.Write("Existing Monthly Debt Payments: ");
-decimal existingMonthlyDebtPayments = decimal.Parse(
-    Console.ReadLine(), CultureInfo.InvariantCulture);
+Console.Write("Financing duration in months: ");
+string financingDurationMonthsInput = Console.ReadLine();
 
-
-
-Console.Write("Requested Financing Amount: ");
-decimal requestedFinancingAmount = decimal.Parse(
-    Console.ReadLine(), CultureInfo.InvariantCulture);
-
-Console.Write("Financing Duration in Months: ");
-int financingDurationMonths = int.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
-
-Console.Write("Annual Interest Rate (%): ");
-decimal annualInterestRate = decimal.Parse(
-    Console.ReadLine(), CultureInfo.InvariantCulture);
-
+Console.Write("Annual interest rate (%): ");
+string annualInterestRateInput = Console.ReadLine();
