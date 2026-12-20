@@ -134,7 +134,31 @@ while (flag == true && choice != 4)
     }
     else if (choice == 4)
     {
-       }
+        Console.WriteLine($"Opening Balance = {15000.00m:F2}");
+        Console.WriteLine($"Total Withdrawan = {withdrawTaken:F2}");
+        Console.WriteLine($"Total Deposited = {depAmount:F2}");
+        Console.WriteLine($"Final Balance = {balance:F2}");
+        if (balance < 15000.00m)
+        {
+            Console.WriteLine("Decreased");
+        }
+        else if (balance > 15000.00m)
+        {
+            Console.WriteLine("Increased");
+        }
+        else
+        {
+            Console.WriteLine("Unchanged");
+        }
+
+        Console.WriteLine("Thank you for using our ATM. Goodbye!");
+    }
+    else
+    {
+        Console.WriteLine("Invalid choice. Please try again.");
+    }
+
+}
     else
     {
         Console.WriteLine("Invalid choice. Please try again.");
