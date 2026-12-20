@@ -159,8 +159,3 @@ while (flag == true && choice != 4)
     }
 
 }
-    else
-    {
-        Console.WriteLine("Invalid choice. Please try again.");
-    }
-}
