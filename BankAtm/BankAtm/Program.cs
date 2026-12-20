@@ -25,3 +25,9 @@ while (NumberOfTries > 0)
         }
     }
 }
+decimal balance = 15000.00m;
+byte choice = 0;
+int type200 = 20;
+int type100 = 30;
+decimal withdrawTaken = 0m;
+decimal depAmount = 0m;
