@@ -31,3 +31,31 @@ int type200 = 20;
 int type100 = 30;
 decimal withdrawTaken = 0m;
 decimal depAmount = 0m;
+while (flag == true && choice != 4)
+{
+    Console.WriteLine("[1] Check Balance");
+    Console.WriteLine("[2] Withdraw Money");
+    Console.WriteLine("[3] Deposit Money");
+    Console.WriteLine("[4] Exit");
+    Console.WriteLine("Please enter Your Choice:");
+    byte.TryParse(Console.ReadLine(), out choice);
+    if (choice == 1)
+    {
+        Console.WriteLine($"Your balance is: {balance:F2}");
+    }
+    else if (choice == 2)
+    {
+        
+    }
+    else if (choice == 3)
+    {
+        
+    }
+    else if (choice == 4)
+    {
+       }
+    else
+    {
+        Console.WriteLine("Invalid choice. Please try again.");
+    }
+}
