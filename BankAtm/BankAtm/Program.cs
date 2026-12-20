@@ -45,11 +45,92 @@ while (flag == true && choice != 4)
     }
     else if (choice == 2)
     {
-        
+        Console.WriteLine("Please enter the amount to withdraw:");
+        decimal.TryParse(Console.ReadLine(), out decimal withdrawAmount);
+        if (withdrawAmount < 100m || withdrawAmount > 5000m || withdrawAmount % 100m != 0m)
+        {
+            Console.WriteLine("Invalid withdrawal amount. Amount must be between 100 and 5000 and a multiple of 100.");
+        }
+        else if (withdrawAmount > balance)
+        {
+            Console.WriteLine("Insufficient balance.");
+        }
+        else if (withdrawTaken + withdrawAmount > 10000m)
+        {
+            Console.WriteLine("Daily withdrawal limit exceeded.");
+        }
+        else
+        {
+            int amountToDispense = (int)withdrawAmount;
+            int max200Needed = amountToDispense / 200;
+            int notes200ToUse = max200Needed <= type200 ? max200Needed : type200;
+            int remainingAfter200 = amountToDispense - (notes200ToUse * 200);
+            int notes100ToUse = remainingAfter200 / 100;
+
+            if (remainingAfter200 % 100 != 0 || notes100ToUse > type100)
+            {
+                Console.WriteLine("ATM does not have enough cash to dispense this amount.");
+            }
+            else
+            {
+                type200 -= notes200ToUse;
+                type100 -= notes100ToUse;
+                balance -= withdrawAmount;
+                withdrawTaken += withdrawAmount;
+                Console.WriteLine($"Withdrawal successful. New balance is: {balance:F2} , you have recieved {notes200ToUse} notes of 200 and {notes100ToUse} notes of 100.");
+            }
+        }
     }
     else if (choice == 3)
     {
-        
+        Console.WriteLine("Please enter the number of notes to deposit:");
+        int.TryParse(Console.ReadLine(), out int depositAmount);
+        decimal currentDepositTotal = 0m;
+        int currentNotes200 = 0;
+        int currentNotes100 = 0;
+
+        for (int i = 0; i < depositAmount; i++)
+        {
+            int.TryParse(Console.ReadLine(), out int note);
+            if (note == 200)
+            {
+                if (currentDepositTotal + 200m > 20000m)
+                {
+                    Console.WriteLine("Deposit limit exceeded. You can only deposit up to 20,000 at a time.");
+                    break;
+                }
+                currentNotes200++;
+                currentDepositTotal += 200m;
+            }
+            else if (note == 100)
+            {
+                if (currentDepositTotal + 100m > 20000m)
+                {
+                    Console.WriteLine("Deposit limit exceeded. You can only deposit up to 20,000 at a time.");
+                    break;
+                }
+                currentNotes100++;
+                currentDepositTotal += 100m;
+            }
+            else
+            {
+                Console.WriteLine("Invalid note denomination. Please enter either 100 or 200.");
+            }
+        }
+
+        if (currentDepositTotal > 0m)
+        {
+            type200 += currentNotes200;
+            type100 += currentNotes100;
+            balance += currentDepositTotal;
+            depAmount += currentDepositTotal;
+            Console.WriteLine($"Deposit successful.the Amount Taken is: {currentDepositTotal:F2}. New balance is: {balance:F2}");
+        }
+        else
+        {
+            Console.WriteLine("No valid notes were deposited. Balance remains unchanged.");
+        }
+
     }
     else if (choice == 4)
     {
